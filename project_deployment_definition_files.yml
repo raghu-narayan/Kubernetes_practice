@@ -1,0 +1,115 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: voting-app-deployment
+ labels:
+  app: votingapp
+spec:
+ replicas: 2
+ selector:
+  matchLabels:
+   app: votingapp
+ template:
+  metadata:
+   name: pythonpod
+   labels:
+    app: votingapp
+  spec:
+    containers:
+    - name: python
+      image: dockersamples/examplevotingapp_vote
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: result-app-deployment
+ labels:
+  app: resultapp
+spec:
+ replicas: 2
+ selector:
+  matchLabels:
+   app: resultapp
+ template:
+  metadata:
+   name: nodejspod
+   labels:
+    app: resultapp
+  spec:
+   containers:
+    - name: resultapp
+      image: dockersamples/examplevotingapp_result
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: worker-app-deployment
+ labels:
+  app: workerapp
+spec:
+ replicas: 1
+ selector:
+  matchLabels:
+   app: workerapp
+ template:
+  metadata:
+   name: workerpod
+   labels:
+    app: workerapp
+  spec:  
+   containers:
+    - name: workerapp
+      image: dockersamples/examplevotingapp_worker
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+ name: redis-db-deployment
+ labels:
+  app: redisapp
+spec:
+ replicas: 1
+ selector:
+  matchLabels: 
+   app: redisapp
+ template: 
+  metadata:
+   name: redispod
+   labels:
+    app: redisapp
+  spec:
+   containers:
+    - name: redis
+      image: redis
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+ name: postgres-db-deployment
+ labels:
+  app: postgresapp
+spec:
+ replicas: 1
+ selector:
+  matchLabels:
+   app: postgresapp
+ template:
+  metadata:
+   name: postgrespod
+   labels:
+     app: postgresapp
+  spec:
+   containers:
+    - name: postgres
+      image: postgres
+      env:
+       - name: POSTGRES_PASSWORD
+         value: intelliqit
+       - name: POSTGRES_USER
+         value: myuser
+       - name: POSTGRES_DB
+         value: mydb
+...		 
+ 
+	   

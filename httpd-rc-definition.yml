@@ -1,0 +1,22 @@
+---
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata: 
+    name: httpd-rc
+    labels:
+      app: webserver
+spec:
+   replicas: 1
+   selector:
+      matchLabels:
+        app: webserver
+   template:
+      metadata: 
+        name: httpd-pod
+        labels:
+           app: webserver
+      spec:
+        containers:
+          - name: myhttpd
+            image: httpd
+...
